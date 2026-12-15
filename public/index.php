@@ -9,5 +9,11 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 Flight::route('/', function () {
     Flight::render('home', ['titre' => 'Accueil']);
+    // Flight::render('partials/header', ['categories' => $cats], 'header');
+    Flight::render('partials/footer', [], 'footer');
+    Flight::render('home', [], 'contenu');
+    Flight::render('layout', ['titre' => 'Accueil']);
 });
+
 Flight::start();
+Flight::set('debug', true);
