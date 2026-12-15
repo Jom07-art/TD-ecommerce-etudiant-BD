@@ -1,14 +1,18 @@
 <?php
 declare(strict_types=1);
 
+use app\models\categorie;
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 Flight::set('flight.views.path', dirname(__DIR__) . '/app/views');
-Flight::set('debug', true);
+Flight::set('flight.debug', true);
 
-function renderPage(string $view, array $data = []): void
+function page(string $view, array $data = []): void
 {
-    Flight::render('partials/header', [], 'header');
+    $categorie = new categorie(Flight::db());
+
+    Flight::render('partials/header', [] , 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($view, $data, 'contenu');
     Flight::render('layout', [
@@ -22,7 +26,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 
 Flight::route('/', function () {
-    renderPage('home', ['titre' => 'Accueil']);
+    page('home', ['titre' => 'Accueil']);
 });
 
 Flight::start();

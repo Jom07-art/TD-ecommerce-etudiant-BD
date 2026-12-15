@@ -2,9 +2,16 @@
 
 namespace app\models;
 
-class categorie {
-    public function __construct()
-    {
-        
+use PDO;
+
+class categorie
+{
+    public function __construct(private PDO $db) {}
+
+    public function liste_categorie() :array {
+        $sql = "SELECT * FROM categorie";
+
+        $st = $this->db->prepare($sql);
+        return $st->fetchAll();
     }
 }
