@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use app\models\categorie;
+use app\models\produit;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -28,6 +29,11 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
 });
-Flight::route('/categorie/@id', [produit::class,'produits_par_categorie']);
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+$p = new produit(Flight::db()); 
+$produits = $p->produits_par_categorie($id);
+
+page('produits', ['produits' => $produits]);
+});
 
 Flight::start();
