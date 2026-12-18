@@ -12,6 +12,7 @@ class categorie
         $sql = "SELECT * FROM categorie";
 
         $st = $this->db->prepare($sql);
+        $st->execute();
         return $st->fetchAll();
     }
 }
