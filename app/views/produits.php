@@ -30,7 +30,7 @@
         </div>
         <div class="container">
             <div class="row">
-                <?php foreach($produits as $produit): ?>
+                <?php echo count($produits); foreach($produits as $produit): ?>
                 <div class="col-lg-4">
                     <div class="item">
                         <div class="thumb">
