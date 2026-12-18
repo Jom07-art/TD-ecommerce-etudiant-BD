@@ -37,7 +37,7 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 | 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Parfait | `githubcopilot:` Refactoriser index.php
 et verifier les structures, l'affichage n'eso pas comme prevu dans le template | `terminé` | fix mise en place structure |
 | 1 | Table `categorie`, menu issu de la base | Parfait | | en cours | menu dinamyque en cours|
-| 2 | Table `produit`, liste des produits d'une catégorie | Johary | en cours | | |
+| 2 | Table `produit`, liste des produits d'une catégorie | Johary |claude : donne les donnees du table produit a inserer |en cours | |
 | 3 | Fiche produit | | | | |
 | 4 | Backoffice : ajout et liste | | | | |
 | 5 | Backoffice : modification | | | | |

@@ -28,5 +28,6 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
 });
+Flight::route('/categorie/@id', [produit::class,'produits_par_categorie']);
 
 Flight::start();
