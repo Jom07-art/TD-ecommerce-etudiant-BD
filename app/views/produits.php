@@ -1,5 +1,4 @@
     <!-- ***** Header Area End ***** -->
-
     <!-- ***** Main Banner Area Start ***** -->
     <div class="page-heading" id="top">
         <div class="container">
@@ -22,7 +21,7 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="section-heading">
-                        <h2>Our Latest Products</h2>
+                        <h2><?=$produits[0]["nomCategorie"]?></h2>
                         <span>Check out all of our products.</span>
                     </div>
                 </div>
@@ -30,7 +29,7 @@
         </div>
         <div class="container">
             <div class="row">
-                <?php echo count($produits); foreach($produits as $produit): ?>
+                <?php foreach($produits as $produit): ?>
                 <div class="col-lg-4">
                     <div class="item">
                         <div class="thumb">
@@ -41,7 +40,7 @@
                                     <li><a href="single-product.html"><i class="fa fa-shopping-cart"></i></a></li>
                                 </ul>
                             </div>
-                            <img src="assets/images/<?=$produit["photo"]?>" alt="">
+                            <img src="/assets/images/<?=$produit["photo"]?>" alt="">
                         </div>
                         <div class="down-content">
                             <h4><?=$produit["nom"]?></h4>

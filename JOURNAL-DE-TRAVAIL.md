@@ -36,7 +36,7 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Parfait | | `terminé` | 2bf667ba19b1de4ab09da05a6e4a1c74197a2478 |
 | 1 | Table `categorie`, menu issu de la base | Parfait | | en cours | menu dinamyque en cours|
-| 2 | Table `produit`, liste des produits d'une catégorie | Johary |claude : donne les donnees du table produit a inserer |en cours | |
+| 2 | Table `produit`, liste des produits d'une catégorie | Johary |claude : donne les donnees du table produit a inserer |Fait | |
 | 3 | Fiche produit | | | | |
 | 4 | Backoffice : ajout et liste | | | | |
 | 5 | Backoffice : modification | | | | |
@@ -77,7 +77,10 @@ Un bloc par prompt. Copier le modèle.
 ```text
 Refactoriser index.php et verifier les structures, l'affichage n'eso pas comme prevu dans le template
 ```
+$sql = "SELECT * FROM produit where categorie_id = ".$idCategorie;
 
+        //$st = $this->db->prepare($sql)->execute();
+        return $this->db->fetchAll("SELECT * FROM produit where categorie_id = ?",[$idCategorie]);
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
 > La structure est maintenant séparée proprement (bootstrap/route, layout, en-tête, contenu et pied de page), avec les métadonnées et scripts nécessaires au thème. Je vérifie la syntaxe PHP et la réponse réellement servie, notamment le HTML, le titre et les ressources statiques.
@@ -91,19 +94,24 @@ Refactoriser index.php et verifier les structures, l'affichage n'eso pas comme p
 
 ### Prompt n° 2
 
-- **Date et heure :**
-- **Auteur :**
-- **Outil et modèle :**
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 18-dec-2026
+- **Auteur :*Johary*
+- **Outil et modèle :** Claude
+- **Étape concernée :** 2
+- **Objectif visé :** Avoir les lignes de code correcte pour prendre les produits d une categorie
 
 **Prompt envoyé :**
 
 ```text
+faire fonctionner la méthode produits_par_categorie($idCategorie) de mon modèle Flight (SQLite) pour qu'elle retourne tous les produits d'une catégorie
 ```
 
 **Réponse de l'IA (résumé) :**
-
+public function produits_par_categorie($idCategorie): array {
+    $st = $this->db->prepare("SELECT * FROM produit WHERE categorie_id = ?");
+    $st->execute([$idCategorie]);
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+}
 > ...
 
 **Utilisation de la réponse :**
