@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use app\models\categorie;
@@ -13,7 +14,7 @@ function page(string $view, array $data = []): void
 {
     $categorie = new categorie(Flight::db());
 
-    Flight::render('partials/header', [] , 'header');
+    Flight::render('partials/header', ['categories' => $categorie->liste_categorie()], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($view, $data, 'contenu');
     Flight::render('layout', [

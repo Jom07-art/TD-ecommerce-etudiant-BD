@@ -34,8 +34,7 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Parfait | `githubcopilot:` Refactoriser index.php
-et verifier les structures, l'affichage n'eso pas comme prevu dans le template | `terminé` | fix mise en place structure |
+| 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` | Parfait | | `terminé` | 2bf667ba19b1de4ab09da05a6e4a1c74197a2478 |
 | 1 | Table `categorie`, menu issu de la base | Parfait | | en cours | menu dinamyque en cours|
 | 2 | Table `produit`, liste des produits d'une catégorie | Johary |claude : donne les donnees du table produit a inserer |en cours | |
 | 3 | Fiche produit | | | | |
@@ -52,7 +51,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
-| *Exemple* 15/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php` | `a1b2c3d` | OK |
+| 15/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php` | `a1b2c3d` | OK |
 | | | | | | | | | |
 | | | | | | | | | |
 | | | | | | | | | |
@@ -66,22 +65,22 @@ Tout prompt envoyé à une IA (ChatGPT, Claude, Copilot, Gemini, etc.) est consi
 Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
-
-- **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
-- **Objectif visé :**
+ 
+- **Date et heure :** 15-déd-2026 
+- **Auteur :** Parfait
+- **Outil et modèle :** Github copilot
+- **Étape concernée :** 0
+- **Objectif visé :** fix style
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+Refactoriser index.php et verifier les structures, l'affichage n'eso pas comme prevu dans le template
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> La structure est maintenant séparée proprement (bootstrap/route, layout, en-tête, contenu et pied de page), avec les métadonnées et scripts nécessaires au thème. Je vérifie la syntaxe PHP et la réponse réellement servie, notamment le HTML, le titre et les ressources statiques.
 
 **Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
 
